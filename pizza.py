@@ -17,17 +17,19 @@ def submit_order():
 
 
     if pizza == "Margherita":
-        image = Image.open("cheese.png")
+        image = "cheese.png"
     elif pizza == "Pepperoni":
-        image = Image.open("pepperonipizza.jpg")
+        image = "pepperonipizza.jpg"
     elif pizza == "Veggie":
-        image = Image.open("pizza.jpg")
+        image = "pizza.jpg"
     elif pizza == "BBQ Chicken":
-        image = Image.open("bbqchicken.jpg")
+        image = "bbqchicken.jpg"
     elif pizza == "Hawaiian":
-        image = Image.open("hawaiian.jpg")
+        image = "hawaiian.jpg"
 
+    image=Image.open (image)
     image = ImageTk.PhotoImage(image)
+    image_label.image = image
     image_label.config(image=image)      
     msg = f"Order placed!\n\nUsername: {user}\nPizza: {pizza}\nSize: {size}\nQuantity: {qty}"
     messagebox.showinfo("Order Confirmation", msg)
